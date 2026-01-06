@@ -33,9 +33,3 @@ Technical ver: Northstar doesn't reparse weapon keyvalue files when reloading mo
 ### Can I turn off LTSRebalanceLite_KVFix and still use LTSRebalanceLite?
 
 Sure. LTSRebalanceLite_KVFix is not necessary to use LTSRebalanceLite. However, if you ever use the mod menu to enable/disable LTSRebalanceLite, you will need to manually run `weapon_reparse` with `sv_cheats` on in the multiplayer menu/a private match or reboot your game to avoid the aforementioned issues. Unless you know what you're doing, I wouldn't recommend turning KVFix off.
-
-## Patch Notes
-
-### 1.0.0
-
-- Public release

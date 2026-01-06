@@ -1,0 +1,11 @@
+WeaponData
+{
+    Mods
+    {
+		LTSRebalance
+		{
+			"ammo_no_remove_from_stockpile"					"1"
+			"deploy_time" 									"0.37"
+		}
+    }
+}

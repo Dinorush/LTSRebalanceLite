@@ -1,0 +1,10 @@
+WeaponData
+{
+	Mods
+	{
+		LTSRebalance
+		{
+			"deploy_time" 									".17"
+		}
+	}
+}

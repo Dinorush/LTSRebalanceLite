@@ -1,0 +1,11 @@
+WeaponData
+{
+	Mods
+	{
+		LTSRebalance
+		{
+			"deploy_time" 							".25"
+			"viewkick_spring" 						"titan_leadwall"
+		}
+	}
+}

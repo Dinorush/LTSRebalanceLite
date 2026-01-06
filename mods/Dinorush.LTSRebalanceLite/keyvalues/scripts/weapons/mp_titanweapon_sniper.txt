@@ -1,0 +1,15 @@
+WeaponData
+{
+	Mods
+	{
+		LTSRebalance
+		{
+			"lower_time"  									".01"
+		}
+
+		LTSRebalance_hover_speed
+		{
+			"ads_move_speed_scale"							"1.0"
+		}
+	}
+}

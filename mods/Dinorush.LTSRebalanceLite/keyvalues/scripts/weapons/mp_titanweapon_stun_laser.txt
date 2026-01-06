@@ -1,0 +1,16 @@
+WeaponData
+{
+	Mods
+	{
+		LTSRebalance
+		{
+			"deploy_time" 									"0.4"
+		}
+
+		LTSRebalance_energy_field_mod
+		{
+			"explosionradius" 								"++150"
+			"explosion_inner_radius"  						"++150"
+		}
+	}
+}

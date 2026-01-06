@@ -1,0 +1,16 @@
+WeaponData
+{
+	Mods 
+	{
+		LTSRebalance
+		{
+			"lower_time"  									"0.01"
+		}
+
+		LTSRebalance_pas_ronin_weapon
+		{
+			"projectile_ricochet_max_count"					"1"
+			"ammo_clip_size"								"1++"
+		}
+	}
+}

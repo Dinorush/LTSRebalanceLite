@@ -1,0 +1,26 @@
+WeaponData
+{
+	Mods
+	{
+		LTSRebalance
+		{
+			"core_duration"								"9.0" //Needs to match charge_cooldown_delay
+			"charge_cooldown_delay"   					"9.0"
+			"charge_cooldown_time"						"10.0"
+		}
+
+		LTSRebalance_highlander
+		{
+			"core_duration"								"*1.2"
+			"charge_cooldown_delay"   					"*1.2"
+			"charge_cooldown_time"						"*1.2"
+		}
+
+		LTSRebalance_fd_duration
+		{
+			"core_duration"								"*2.0"
+			"charge_cooldown_delay"   					"*2.0"
+            "charge_cooldown_time"						"*2.0"
+		}
+	}
+}

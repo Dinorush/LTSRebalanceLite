@@ -1,0 +1,66 @@
+name: Build mod zip
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get clean version
+        run: |
+          echo cleanVersion=$(echo ${{github.ref_name}} | sed s/v//g) >> $GITHUB_ENV
+      - name: Check that version matches
+        run: |
+          if [[ "$(grep -Po "\d+\.\d+\.\d+" $(find ./mods/Dinorush.LTSRebalanceLite -name mod.json))" != "${{ env.cleanVersion }}" ||
+                "$(grep -Po "\d+\.\d+\.\d+" $(find ./mods/Dinorush.LTSRebalanceLite_KVFix -name mod.json))" != "${{ env.cleanVersion }}" ]]; then
+            echo "::debug::${{env.cleanVersion}}"
+            echo "::debug::$(cat $(find ./ -name mod.json ))"
+            echo "::error::Version in mod.json does not match tag version"
+            exit 1
+          fi
+  publish:
+    runs-on: ubuntu-latest
+    needs: verify
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout ${{ matrix.branch }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.branch }}
+      
+      - name: Create Folders
+        run: |
+          mkdir -p Dinorush.LTSRebalanceLite && cp -R mods/ icon.png LICENSE manifest.json README.md Dinorush.LTSRebalanceLite/
+
+      - name: Get clean version
+        run: |
+          echo cleanVersion=$(echo ${{github.ref_name}} | sed s/v//g) >> $GITHUB_ENV
+
+      - uses: vimtor/action-zip@v1
+        name: zip rebalanced
+        with:
+          files: ./Dinorush.LTSRebalanceLite
+          dest: ./Dinorush.LTSRebalanceLite_v${{ env.cleanVersion }}.zip
+            
+      - name: Attach the mod to the release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: ./Dinorush.LTSRebalanceLite_v${{ env.cleanVersion }}.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Upload to Thunderstore
+        uses: GreenTF/upload-thunderstore-package@v3.1
+        with:
+          community: northstar
+          namespace: ${{ github.repository_owner }}
+          name: LTS_Rebalance_Lite
+          version: ${{ env.cleanVersion }}
+          description: Titan balance adjustments, made for LTS.
+          token: ${{ secrets.TS_KEY }}
+          file: ./Dinorush.LTSRebalanceLite_v${{ env.cleanVersion }}.zip
+          categories: Mods Server-side Client-side

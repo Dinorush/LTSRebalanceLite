@@ -1,0 +1,10 @@
+WeaponData
+{
+	Mods
+	{
+		LTSRebalance
+		{
+			"explosion_damage_heavy_armor"					"1200"
+		}
+	}
+}

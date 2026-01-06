@@ -1,0 +1,23 @@
+{
+	"Name": "Dinorush's LTS Rebalance Lite KV Fix",
+	"Description": "Do not disable (without good reason). Fixes KeyValue mismatches when enabling/disabling LTS Rebalance Lite via the mod menu.",
+	"LoadPriority": 1,
+	"Version": "1.0.0",
+
+	"Scripts": [
+		{
+			"Path": "LTSRebalance_KVFixScript.nut",
+			"RunOn": "CLIENT || SERVER",
+			"ClientCallback": {
+				"After": "LTSRebalance_KVFix_ClInit"
+			},
+			"ServerCallback": {
+				"After": "LTSRebalance_KVFix_Init"
+			}
+		}
+	],
+
+	"Dependencies": {
+		"LTSREBALANCE_ON": "Dinorush's LTS Rebalance Lite"
+	}
+}

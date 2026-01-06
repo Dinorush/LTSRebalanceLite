@@ -1,0 +1,24 @@
+WeaponData
+{
+	Mods
+	{
+		LTSRebalance
+		{
+			"damage_near_value_titanarmor"   				"300"
+			"damage_far_value_titanarmor"   				"300"
+			"explosion_damage_heavy_armor"					"300"
+			"npc_explosion_damage"							"250"
+			"npc_explosion_damage_heavy_armor"				"300"
+
+			"deploy_time" 									"0.2"
+		}
+
+		LTSRebalance_missile_racks
+		{
+			"ammo_per_shot"									"10"
+			"burst_fire_count"								"12"
+			"regen_ammo_refill_rate"						"*0.8"
+			"hud_icon"										"rui/titan_loadout/passive/monarch_core_missile_racks"
+		}
+	}
+}

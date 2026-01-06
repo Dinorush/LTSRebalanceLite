@@ -1,0 +1,10 @@
+WeaponData
+{
+	Mods
+	{
+		LTSRebalance
+		{
+			"lower_time"  									"0.01"
+		}
+	}
+}

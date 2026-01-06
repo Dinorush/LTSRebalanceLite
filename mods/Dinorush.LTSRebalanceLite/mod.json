@@ -1,0 +1,23 @@
+{
+	"Name": "Dinorush's LTS Rebalance Lite",
+	"Description": "Implements a number of minor changes to balance titans, mainly for LTS.",
+	"LoadPriority": 4,
+	"RequiredOnClient": true,
+	"Version": "1.0.0",
+
+	"Scripts": [
+		{
+			"Path": "LTSRebalance_utility.nut",
+			"RunOn": "(CLIENT || SERVER) && MP",
+			"ClientCallback": {
+				"After": "LTSRebalance_Init"
+			},
+			"ServerCallback": {
+				"After": "LTSRebalance_Init"
+			}
+		}
+	],
+	"Localisation": [
+		"resource/ltsrebalance_localization_%language%.txt"
+	]
+}
